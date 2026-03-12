@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>귀여운 고양이</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .scene {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    /* 고양이 전체 */
+    .cat {
+      position: relative;
+      width: 160px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* 귀 */
+    .ears {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 18px;
+      position: relative;
+      z-index: 1;
+    }
+    .ear {
+      width: 0;
+      height: 0;
+      border-left: 22px solid transparent;
+      border-right: 22px solid transparent;
+      border-bottom: 36px solid #f9c784;
+    }
+    .ear::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-bottom: 24px solid #ffb3c6;
+      top: 12px;
+      left: -14px;
+    }
+
+    /* 머리 */
+    .head {
+      width: 140px;
+      height: 120px;
+      background: #f9c784;
+      border-radius: 50% 50% 45% 45%;
+      position: relative;
+      margin-top: -10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    /* 눈 */
+    .eyes {
+      display: flex;
+      justify-content: space-around;
+      padding: 30px 20px 0;
+    }
+    .eye {
+      width: 26px;
+      height: 26px;
+      background: #3d2b1f;
+      border-radius: 50%;
+      position: relative;
+      animation: blink 4s ease-in-out infinite;
+    }
+    .eye::after {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+      top: 4px;
+      right: 4px;
+    }
+    @keyframes blink {
+      0%, 90%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    /* 코 */
+    .nose {
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 10px solid #ff9eb5;
+      margin: 8px auto 0;
+    }
+
+    /* 입 */
+    .mouth {
+      display: flex;
+      justify-content: center;
+      gap: 2px;
+      margin-top: 4px;
+    }
+    .mouth-left, .mouth-right {
+      width: 14px;
+      height: 8px;
+      border: 2.5px solid #d4826a;
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+    }
+
+    /* 수염 */
+    .whiskers {
+      position: absolute;
+      top: 62px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+    .whisker-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .whisker-group.left { align-items: flex-end; }
+    .whisker-group.right { align-items: flex-start; }
+    .whisker {
+      width: 42px;
+      height: 1.5px;
+      background: #c8a06a;
+      border-radius: 2px;
+    }
+    .whisker-group.left .whisker { transform: rotate(5deg); }
+    .whisker-group.left .whisker:last-child { transform: rotate(-5deg); }
+    .whisker-group.right .whisker { transform: rotate(-5deg); }
+    .whisker-group.right .whisker:last-child { transform: rotate(5deg); }
+
+    /* 몸통 */
+    .body {
+      width: 120px;
+      height: 100px;
+      background: #f9c784;
+      border-radius: 40% 40% 50% 50%;
+      margin: -10px auto 0;
+      position: relative;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    /* 배 */
+    .belly {
+      width: 60px;
+      height: 65px;
+      background: #fff5e6;
+      border-radius: 50%;
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* 앞발 */
+    .paws {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: -8px;
+    }
+    .paw {
+      width: 34px;
+      height: 22px;
+      background: #f9c784;
+      border-radius: 50%;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+
+    /* 꼬리 */
+    .tail {
+      position: absolute;
+      width: 18px;
+      height: 80px;
+      background: #f9c784;
+      border-radius: 10px;
+      bottom: 10px;
+      right: -20px;
+      transform-origin: bottom center;
+      animation: wag 2s ease-in-out infinite;
+      border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+    }
+    @keyframes wag {
+      0%, 100% { transform: rotate(20deg); }
+      50% { transform: rotate(-20deg); }
+    }
+
+    /* 바닥 그림자 */
+    .shadow {
+      width: 100px;
+      height: 16px;
+      background: rgba(0,0,0,0.1);
+      border-radius: 50%;
+      margin-top: 4px;
+      animation: shadow-pulse 3s ease-in-out infinite;
+    }
+    @keyframes shadow-pulse {
+      0%, 100% { transform: scaleX(1); opacity: 0.4; }
+      50% { transform: scaleX(0.7); opacity: 0.2; }
+    }
+
+    h1 {
+      margin-top: 28px;
+      font-size: 22px;
+      color: #9b5e3a;
+      letter-spacing: 2px;
+    }
+
+    .pet-btn {
+      margin-top: 20px;
+      padding: 12px 32px;
+      font-size: 16px;
+      font-weight: 700;
+      color: white;
+      background: linear-gradient(135deg, #ffb347, #ff7f7f);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(255,127,127,0.4);
+      transition: transform 0.1s, box-shadow 0.1s;
+      letter-spacing: 1px;
+    }
+    .pet-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(255,127,127,0.5);
+    }
+    .pet-btn:active {
+      transform: scale(0.95);
+      box-shadow: 0 2px 8px rgba(255,127,127,0.3);
+    }
+
+    .reaction {
+      margin-top: 12px;
+      font-size: 18px;
+      color: #c0625a;
+      font-weight: 600;
+      min-height: 28px;
+      letter-spacing: 1px;
+      transition: opacity 0.3s;
+    }
+
+    /* 하트들 */
+    .hearts {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+    }
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: rise 4s ease-in infinite;
+      opacity: 0;
+    }
+    .heart:nth-child(1) { left: 15%; animation-delay: 0s; }
+    .heart:nth-child(2) { left: 80%; animation-delay: 1.5s; }
+    .heart:nth-child(3) { left: 50%; animation-delay: 2.8s; }
+    @keyframes rise {
+      0%   { opacity: 0; transform: translateY(80vh) scale(0.5); }
+      20%  { opacity: 1; }
+      80%  { opacity: 0.6; }
+      100% { opacity: 0; transform: translateY(-10vh) scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts">
+    <span class="heart">🩷</span>
+    <span class="heart">💛</span>
+    <span class="heart">🩷</span>
+  </div>
+
+  <div class="scene">
+    <div class="cat">
+      <!-- 귀 -->
+      <div class="ears">
+        <div class="ear" style="position:relative;"></div>
+        <div class="ear" style="position:relative;"></div>
+      </div>
+
+      <!-- 머리 -->
+      <div class="head">
+        <div class="eyes">
+          <div class="eye"></div>
+          <div class="eye"></div>
+        </div>
+        <div class="nose"></div>
+        <div class="mouth">
+          <div class="mouth-left"></div>
+          <div class="mouth-right"></div>
+        </div>
+        <div class="whiskers">
+          <div class="whisker-group left">
+            <div class="whisker"></div>
+            <div class="whisker"></div>
+          </div>
+          <div class="whisker-group right">
+            <div class="whisker"></div>
+            <div class="whisker"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 몸통 -->
+      <div class="body" style="position:relative;">
+        <div class="belly"></div>
+        <div class="tail"></div>
+      </div>
+
+      <!-- 앞발 -->
+      <div class="paws">
+        <div class="paw"></div>
+        <div class="paw"></div>
+      </div>
+    </div>
+
+    <div class="shadow"></div>
+    <h1>냥~ 🐾</h1>
+    <button class="pet-btn" onclick="petCat()">쓰다듬기 🐾</button>
+    <div class="reaction" id="reaction"></div>
+  </div>
+
+  <script>
+    const reactions = [
+      "그르릉... 😽",
+      "냥! 🐱",
+      "좋아요~ 😻",
+      "더 해줘요 🩷",
+      "행복해~ 😸",
+      "냥냥냥~ 🐾",
+      "퍼르르... 💛",
+    ];
+    let count = 0;
+
+    function petCat() {
+      const cat = document.querySelector('.cat');
+      const reaction = document.getElementById('reaction');
+
+      // 고양이 흔들기
+      cat.style.animation = 'none';
+      cat.style.transform = 'rotate(-8deg) scale(1.08)';
+      setTimeout(() => {
+        cat.style.transform = 'rotate(8deg) scale(1.08)';
+        setTimeout(() => {
+          cat.style.transform = '';
+          cat.style.animation = 'float 3s ease-in-out infinite';
+        }, 150);
+      }, 150);
+
+      // 반응 메시지
+      reaction.textContent = reactions[count % reactions.length];
+      reaction.style.opacity = '1';
+      count++;
+
+      // 하트 추가
+      spawnHeart();
+
+      setTimeout(() => { reaction.style.opacity = '0'; }, 2000);
+    }
+
+    function spawnHeart() {
+      const hearts = document.querySelector('.hearts');
+      const h = document.createElement('span');
+      h.className = 'heart';
+      h.textContent = ['🩷','💛','🧡'][Math.floor(Math.random()*3)];
+      h.style.left = (30 + Math.random() * 40) + '%';
+      h.style.animationDuration = (2.5 + Math.random()) + 's';
+      h.style.animationDelay = '0s';
+      hearts.appendChild(h);
+      setTimeout(() => h.remove(), 4000);
+    }
+  </script>
+</body>
+</html>

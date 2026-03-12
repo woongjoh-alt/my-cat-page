@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>인포벨</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #f4f6f9;
+      font-family: 'Segoe UI', 'Apple SD Gothic Neo', sans-serif;
+    }
+
+    .logo-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-icon {
+      width: 100px;
+      height: 100px;
+      position: relative;
+    }
+
+    .logo-text {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .logo-text .info {
+      font-size: 42px;
+      font-weight: 700;
+      color: #1a73e8;
+      letter-spacing: -1px;
+    }
+
+    .logo-text .bell {
+      font-size: 42px;
+      font-weight: 700;
+      color: #34a853;
+      letter-spacing: -1px;
+    }
+
+    .tagline {
+      font-size: 14px;
+      color: #888;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo-container">
+    <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <!-- Bell shape -->
+      <path d="M50 10 C30 10 20 28 20 45 L20 65 L10 75 L90 75 L80 65 L80 45 C80 28 70 10 50 10 Z"
+            fill="url(#bellGrad)" />
+      <!-- Bell bottom notch -->
+      <rect x="40" y="75" width="20" height="6" rx="3" fill="url(#bellGrad)" />
+      <!-- Clapper -->
+      <circle cx="50" cy="83" r="7" fill="url(#bellGrad)" />
+      <!-- Info dot -->
+      <circle cx="50" cy="33" r="4" fill="white" />
+      <!-- Info bar -->
+      <rect x="46" y="42" width="8" height="18" rx="4" fill="white" />
+
+      <defs>
+        <linearGradient id="bellGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#1a73e8" />
+          <stop offset="100%" style="stop-color:#34a853" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <div class="logo-text">
+      <span class="info">Info</span><span class="bell">Bell</span>
+    </div>
+
+    <div class="tagline">정보를 알리다</div>
+  </div>
+</body>
+</html>
